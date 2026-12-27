@@ -54,7 +54,15 @@ if [ -n "$ZIP_PATH" ]; then
 fi
 
 cd "$REPO_DIR/streamlite"
-npm ci || npm install
-npx --yes tsx --version >/dev/null 2>&1 || npm install --no-save tsx
+npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+npx --yes tsx --version >/dev/null 2>&1 || npm install --no-save --no-audit --no-fund tsx
 
-exec npx tsx server.ts > "$LOG_DIR/tsss.out" 2>&1
+echo "Starting streamlite server.ts..."
+set +e
+npx tsx server.ts 2>&1 | tee -a "$LOG_DIR/tsss.out"
+code=$?
+set -e
+
+echo "server.ts exited with code $code"
+tail -n 100 "$LOG_DIR/tsss.out" || true
+exit "$code"
