@@ -2,7 +2,9 @@ FROM node:22-bookworm-slim
 
 ENV NODE_ENV=production \
     APP_HOME=/app
-
+ENV PIP_BREAK_SYSTEM_PACKAGES=1 \
+    PIP_NO_CACHE_DIR=1
+    
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
        python3 \
