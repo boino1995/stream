@@ -14,5 +14,5 @@ WORKDIR /app
 COPY entrypoint.sh /app/entrypoint.sh
 RUN chmod +x /app/entrypoint.sh
 
-EXPOSE 8686 8687
+EXPOSE 8686 8687 7000
 CMD ["/app/entrypoint.sh"]
