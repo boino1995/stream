@@ -1,17 +1,18 @@
-FROM python:3.12-slim
+FROM node:22-bookworm-slim
 
-ARG GH_REPO
-ARG GH_PAT
+ENV NODE_ENV=production \
+    APP_HOME=/app
 
-RUN apt-get update && apt-get install -y --no-install-recommends git \
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends python3 ca-certificates git \
+    && ln -sf /usr/bin/python3 /usr/local/bin/python \
+    && mkdir -p /var/www/html /var/log/app "$APP_HOME" \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
-RUN git clone --depth 1 "https://x-access-token:${GH_PAT}@github.com/${GH_REPO}.git" /tmp/repo \
-    && cp /tmp/repo/app.py /app/app.py \
-    && rm -rf /tmp/repo
 
-RUN pip install --no-cache-dir fastapi uvicorn requests
+COPY entrypoint.sh /app/entrypoint.sh
+RUN chmod +x /app/entrypoint.sh
 
-ENV PORT=10000
-CMD ["sh", "-c", "uvicorn app:app --host 0.0.0.0 --port ${PORT:-10000}"]
+EXPOSE 8686 8687
+CMD ["/app/entrypoint.sh"]
