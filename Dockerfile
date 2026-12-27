@@ -4,7 +4,13 @@ ENV NODE_ENV=production \
     APP_HOME=/app
 
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends python3 ca-certificates git unzip \
+    && apt-get install -y --no-install-recommends \
+       python3 \
+       python3-pip \
+       python3-venv \
+       ca-certificates \
+       git \
+       unzip \
     && ln -sf /usr/bin/python3 /usr/local/bin/python \
     && mkdir -p /var/www/html /var/log/app "$APP_HOME" \
     && rm -rf /var/lib/apt/lists/*
