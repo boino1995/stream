@@ -4,7 +4,7 @@ ENV NODE_ENV=production \
     APP_HOME=/app
 
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends python3 ca-certificates git \
+    && apt-get install -y --no-install-recommends python3 ca-certificates git unzip \
     && ln -sf /usr/bin/python3 /usr/local/bin/python \
     && mkdir -p /var/www/html /var/log/app "$APP_HOME" \
     && rm -rf /var/lib/apt/lists/*
@@ -14,5 +14,5 @@ WORKDIR /app
 COPY entrypoint.sh /app/entrypoint.sh
 RUN chmod +x /app/entrypoint.sh
 
-EXPOSE 8686 8687 7000
+EXPOSE 8686 8687
 CMD ["/app/entrypoint.sh"]
