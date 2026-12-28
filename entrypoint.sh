@@ -57,6 +57,36 @@ cd "$REPO_DIR/streamlite"
 npm ci --no-audit --no-fund || npm install --no-audit --no-fund
 npx --yes tsx --version >/dev/null 2>&1 || npm install --no-save --no-audit --no-fund tsx
 
+cat <<'EOF' > "$REPO_DIR/streamlite/vite.config.ts"
+import tailwindcss from '@tailwindcss/vite';
+import react from '@vitejs/plugin-react';
+import path from 'path';
+import { defineConfig, loadEnv } from 'vite';
+
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, '.', '');
+
+  return {
+    plugins: [react(), tailwindcss()],
+
+    define: {
+      'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY),
+    },
+
+    resolve: {
+      alias: {
+        '@': path.resolve(__dirname, '.'),
+      },
+    },
+
+    server: {
+      allowedHosts: true,
+      hmr: { port: 24680 },
+    },
+  };
+});
+EOF
+
 echo "Starting streamlite server.ts..."
 set +e
 npx tsx server.ts 2>&1 | tee -a "$LOG_DIR/tsss.out"
